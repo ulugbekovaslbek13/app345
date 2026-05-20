@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>RGB Cyber Keyboard</title>
+    <style>
+        body {
+            background: #030508;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .info {
+            font-size: 20px;
+            color: #8b949e;
+            margin-bottom: 30px;
+        }
+        .key-display {
+            font-size: 90px;
+            font-weight: bold;
+            padding: 20px 60px;
+            border-radius: 20px;
+            background: #0d1117;
+            border: 2px solid #21262d;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            transition: all 0.1s ease;
+        }
+        .active-key {
+            color: #58a6ff;
+            border-color: #58a6ff;
+            box-shadow: 0 0 40px rgba(58, 166, 255, 0.6);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="info">Klaviaturadan ixtiyoriy harfni bosing:</div>
+<div class="key-display" id="keyBox">_</div>
+
+<script>
+    document.addEventListener('keydown', (e) => {
+        const box = document.getElementById('keyBox');
+        box.innerText = e.key.toUpperCase();
+        box.classList.add('active-key');
+    });
+
+    document.addEventListener('keyup', () => {
+        document.getElementById('keyBox').classList.remove('active-key');
+    });
+</script>
+
+</body>
+</html>
